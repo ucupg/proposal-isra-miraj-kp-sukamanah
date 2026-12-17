@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Isra Mi'raj 1448 H - Masjid Jami' Al-Falah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #eef3f0;
+            color: #1f2937;
+            line-height: 1.65;
+            padding: 16px;
+        }
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f3d2e 0%, #1b5e47 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(15, 61, 46, 0.18);
+            border-bottom: 5px solid #c59b27;
+            margin-bottom: 16px;
+        }
+        .hero-tag {
+            display: inline-block;
+            background: rgba(197, 155, 39, 0.22);
+            color: #fde68a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-size: 1.5rem;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+        .hero p {
+            font-size: 0.95rem;
+            color: #d1fae5;
+        }
+        .quick-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .quick-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            padding: 12px 10px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .q-donasi {
+            background: #c59b27;
+            color: #ffffff;
+        }
+        .q-pdf {
+            background: #ffffff;
+            color: #0f3d2e;
+            border: 1.5px solid #0f3d2e;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+        }
+        .card h2 {
+            font-size: 1.15rem;
+            color: #0f3d2e;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .card h3 {
+            font-size: 1rem;
+            color: #14532d;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+        .info-list {
+            list-style: none;
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 10px 0;
+        }
+        .info-list li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .info-list li:last-child {
+            margin-bottom: 0;
+        }
+        .bullet-list {
+            padding-left: 20px;
+            margin: 8px 0 12px;
+        }
+        .bullet-list li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin: 10px 0 14px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 9px 11px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        th {
+            background: #0f3d2e;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .num {
+            text-align: right;
+            white-space: nowrap;
+        }
+        tr.sub-row td {
+            background: #f9fafb;
+            font-weight: 700;
+            color: #0f3d2e;
+        }
+        tr.total-row td {
+            background: #fef3c7;
+            font-weight: 700;
+            color: #78350f;
+            font-size: 0.96rem;
+        }
+        .terbilang {
+            background: #fffbeb;
+            border: 1px dashed #d97706;
+            color: #92400e;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .donation-box {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .donation-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #92400e;
+        }
+        .rek-number {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f3d2e;
+            margin: 4px 0;
+        }
+        .rek-holder {
+            font-size: 0.95rem;
+            color: #374151;
+        }
+        .btn-copy {
+            margin-top: 10px;
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: 1px solid #d97706;
+            background: #fef3c7;
+            color: #78350f;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .btn-wa {
+            display: block;
+            width: 100%;
+            padding: 13px 14px;
+            margin-top: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            color: #ffffff;
+        }
+        .wa-1 {
+            background: #16a34a;
+        }
+        .wa-2 {
+            background: #15803d;
+        }
+        .pdf-fallback {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.88rem;
+            color: #4b5563;
+            text-align: center;
+        }
+        .pdf-fallback a {
+            color: #0f3d2e;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.82rem;
+            color: #6b7280;
+            padding: 14px 8px 28px;
+        }
+        @media (max-width: 480px) {
+            .quick-bar {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.32rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-tag">Proposal Kegiatan &amp; Tabligh Akbar</div>
+            <h1>Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H</h1>
+            <p>Masjid Jami' Al-Falah • Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya</p>
+        </div>
+
+        <div class="quick-bar">
+            <a href="#donasi" class="quick-btn q-donasi">💰 Info Donasi &amp; WA</a>
+            <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" target="_blank" class="quick-btn q-pdf">📄 Versi Cetak / PDF</a>
+        </div>
+
+        <div class="card">
+            <h2>1. Latar Belakang &amp; Tujuan</h2>
+            <p style="font-size: 0.95rem; margin-bottom: 10px;">
+                Isra Mi'raj merupakan peristiwa agung dalam perjalanan kenabian Muhammad SAW dan menjadi momentum diterimanya perintah salat lima waktu. Peringatannya menjadi kesempatan bagi masyarakat untuk meneladani Rasulullah SAW sekaligus memperkuat kehidupan beragama di lingkungan sekitar.
+            </p>
+            <p style="font-size: 0.95rem; margin-bottom: 10px;">
+                Panitia Peringatan Isra Mi'raj Kp. Sukamanah menyelenggarakan <strong>Tabligh Akbar</strong> sebagai sarana dakwah dan silaturahmi warga.
+            </p>
+            <h3>Tujuan Kegiatan</h3>
+            <ul class="bullet-list">
+                <li>Meningkatkan keimanan dan ketakwaan kepada Allah SWT.</li>
+                <li>Menumbuhkan kecintaan kepada Rasulullah SAW.</li>
+                <li>Mempererat tali silaturahmi antarwarga.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2. Waktu &amp; Tempat Pelaksanaan</h2>
+            <ul class="info-list">
+                <li><strong>Bentuk Kegiatan:</strong> Tabligh Akbar Peringatan Isra Mi'raj 1448 H / 2027 M</li>
+                <li><strong>Hari, Tanggal:</strong> Jumat, 1 Januari 2027</li>
+                <li><strong>Waktu:</strong> Pukul 19.30 WIB (bakda Isya) s.d. selesai</li>
+                <li><strong>Tempat:</strong> Halaman Masjid Jami' Al-Falah, Kp. Sukamanah</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>3. Susunan Panitia Pelaksana</h2>
+            <ul class="info-list">
+                <li><strong>Pelindung:</strong> Kepala Desa Tanjungmekar</li>
+                <li><strong>Penanggung Jawab:</strong> Endang Rahmat (Ketua DKM Al-Falah)</li>
+                <li><strong>Penasihat:</strong> Tokoh Agama</li>
+                <li><strong>Ketua Panitia:</strong> Yayan Setia Permana</li>
+                <li><strong>Wakil Ketua:</strong> Dede Tomi FD</li>
+                <li><strong>Sekretaris:</strong> Yeni Handayani</li>
+                <li><strong>Bendahara:</strong> Ajat Sudrajat</li>
+            </ul>
+
+            <h3>Koordinator Seksi-Seksi</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Seksi</th>
+                            <th>Koordinator</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Acara</td><td>Ahmad Khoerudin</td></tr>
+                        <tr><td>Perlengkapan</td><td>Tatep Sanjaya (Utep)</td></tr>
+                        <tr><td>Konsumsi</td><td>Eka Puspita</td></tr>
+                        <tr><td>Dana dan Usaha</td><td>Sam sam Saepul</td></tr>
+                        <tr><td>Keamanan</td><td>Herman Hidayat</td></tr>
+                        <tr><td>Humas + Dokumentasi</td><td>Eva Nurhaliza &amp; Rani</td></tr>
+                        <tr><td>Kebersihan</td><td>Nana Supriatna</td></tr>
+                        <tr><td>Penerima Tamu</td><td>Oman Rohman</td></tr>
+                        <tr><td>Transportasi / Sarana Prasarana</td><td>Ucung Saepulloh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>4. Rencana Anggaran Biaya (RAB)</h2>
+
+            <h3>A. Seksi Kesekretariatan</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Pembuatan proposal</td><td class="num">Rp150.000</td></tr>
+                        <tr><td>Fotokopi dan administrasi</td><td class="num">Rp150.000</td></tr>
+                        <tr><td>ATK panitia</td><td class="num">Rp200.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal A</td><td class="num">Rp500.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>B. Seksi Acara dan Penceramah</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Honorarium penceramah</td><td class="num">Rp2.000.000</td></tr>
+                        <tr><td>Transportasi penceramah</td><td class="num">Rp500.000</td></tr>
+                        <tr><td>Honor pembaca ayat suci Al-Qur'an</td><td class="num">Rp300.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal B</td><td class="num">Rp2.800.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>C. Seksi Perlengkapan dan Dekorasi</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Sewa tenda</td><td class="num">Rp1.500.000</td></tr>
+                        <tr><td>Sewa kursi</td><td class="num">Rp500.000</td></tr>
+                        <tr><td>Sewa panggung</td><td class="num">Rp750.000</td></tr>
+                        <tr><td>Dekorasi panggung</td><td class="num">Rp300.000</td></tr>
+                        <tr><td>Sound system</td><td class="num">Rp1.000.000</td></tr>
+                        <tr><td>Penerangan tambahan</td><td class="num">Rp200.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal C</td><td class="num">Rp4.250.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>D. Seksi Konsumsi</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Konsumsi penceramah dan para ajengan</td><td class="num">Rp800.000</td></tr>
+                        <tr><td>Konsumsi jamaah</td><td class="num">Rp2.000.000</td></tr>
+                        <tr><td>Air mineral</td><td class="num">Rp150.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal D</td><td class="num">Rp2.950.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>E. Seksi Humas dan Publikasi</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Transportasi</td><td class="num">Rp300.000</td></tr>
+                        <tr><td>Dokumentasi foto dan video</td><td class="num">Rp150.000</td></tr>
+                        <tr><td>Publikasi kegiatan</td><td class="num">Rp150.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal E</td><td class="num">Rp600.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>F. Seksi Keamanan dan Kebersihan</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Perlengkapan keamanan dan kebersihan</td><td class="num">Rp200.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal F</td><td class="num">Rp200.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>G. Seksi Sosial dan Lain-lain</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Hadiah perlombaan keagamaan</td><td class="num">Rp500.000</td></tr>
+                        <tr><td>Dana tak terduga</td><td class="num">Rp300.000</td></tr>
+                        <tr class="sub-row"><td>Subtotal G</td><td class="num">Rp800.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>H. Rekapitulasi Anggaran</h3>
+            <div class="table-wrap">
+                <table>
+                    <tbody>
+                        <tr><td>Kesekretariatan</td><td class="num">Rp500.000</td></tr>
+                        <tr><td>Acara dan Penceramah</td><td class="num">Rp2.800.000</td></tr>
+                        <tr><td>Perlengkapan dan Dekorasi</td><td class="num">Rp4.250.000</td></tr>
+                        <tr><td>Konsumsi</td><td class="num">Rp2.950.000</td></tr>
+                        <tr><td>Humas dan Publikasi</td><td class="num">Rp600.000</td></tr>
+                        <tr><td>Keamanan dan Kebersihan</td><td class="num">Rp200.000</td></tr>
+                        <tr><td>Sosial dan Lain-lain</td><td class="num">Rp800.000</td></tr>
+                        <tr class="total-row"><td>TOTAL ANGGARAN</td><td class="num">Rp12.100.000</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="terbilang">Terbilang: Dua belas juta seratus ribu rupiah.</div>
+        </div>
+
+        <div id="donasi" class="card">
+            <h2>5. Penyaluran Donasi &amp; Narahubung</h2>
+            <p style="font-size: 0.94rem; margin-bottom: 12px;">
+                Bantuan donasi dapat disalurkan melalui rekening resmi panitia atau dikoordinasikan langsung dengan panitia:
+            </p>
+
+            <div class="donation-box">
+                <div class="donation-label">Rekening Donasi • Bank BCA</div>
+                <div class="rek-number" id="rekNumber">8830820851</div>
+                <div class="rek-holder">Atas Nama: <strong>Ajat Sudrajat</strong> (Bendahara)</div>
+                <button type="button" class="btn-copy" onclick="copyRek()">📋 Salin Nomor Rekening</button>
+            </div>
+
+            <a href="https://wa.me/6285774564164?text=Assalamu%27alaikum%20Pak%20Ajat%20%28Bendahara%29%2C%0A%0ASaya%20ingin%20mengonfirmasi%20donasi%20untuk%20kegiatan%20%2APeringatan%20Isra%20Mi%27raj%201448%20H%20Masjid%20Jami%27%20Al-Falah%2A%3A%0A%E2%80%A2%20Nama%20Donatur%3A%20%0A%E2%80%A2%20Nominal%3A%20Rp%20%0A%E2%80%A2%20Tanggal%20Transfer%3A%20%0A%E2%80%A2%20Bukti%20Transfer%3A%20%28terlampir%29%0A%0ATerima%20kasih%2C%20semoga%20berkah.%20Wassalamu%27alaikum." target="_blank" class="btn-wa wa-1">
+                💬 Konfirmasi Donasi — Ajat Sudrajat (Bendahara)
+            </a>
+
+            <a href="https://wa.me/6285871881879?text=Assalamu%27alaikum%20Pak%20Sam%20sam%20%28Sie%20Dana%20%26%20Usaha%29%2C%0A%0ASaya%20ingin%20bertanya%20/%20berkoordinasi%20terkait%20donasi%20untuk%20kegiatan%20%2APeringatan%20Isra%20Mi%27raj%201448%20H%20Masjid%20Jami%27%20Al-Falah%2A.%0A%E2%80%A2%20Nama%3A%20%0A%E2%80%A2%20Keperluan%20/%20Pertanyaan%3A%20%0A%0ATerima%20kasih.%20Wassalamu%27alaikum." target="_blank" class="btn-wa wa-2">
+                💬 Info &amp; Koordinasi Donasi — Sam sam Saepul (Sie Danus)
+            </a>
+
+            <div class="pdf-fallback">
+                Butuh file PDF asli untuk dicetak atau disimpan?<br>
+                <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" target="_blank">Buka File PDF Proposal</a> •
+                <a href="Proposal_Isra_Miraj_Kp_Sukamanah-v2.pdf" download>Unduh PDF</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>Panitia Peringatan Isra Mi'raj Nabi Muhammad SAW 1448 H</strong><br>
+            Masjid Jami' Al-Falah • Kp. Sukamanah, Ds. Tanjungmekar, Kec. Jamanis, Kab. Tasikmalaya<br>
+            Lembar Pengesahan: Sukamanah, 12 Desember 2026 • Ketua Panitia: Yayan Setia Permana • Sekretaris: Yeni Handayani • Mengetahui: Endang Rahmat (Ketua DKM Al-Falah)
+        </div>
+    </div>
+
+    <script>
+        function copyRek() {
+            const rek = document.getElementById("rekNumber").innerText;
+            navigator.clipboard.writeText(rek).then(() => {
+                const btn = document.querySelector(".btn-copy");
+                const original = btn.innerText;
+                btn.innerText = "✅ Nomor Rekening Tersalin!";
+                setTimeout(() => {
+                    btn.innerText = original;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
